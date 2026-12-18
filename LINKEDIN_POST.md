@@ -12,6 +12,6 @@ Built a responsive product catalog storefront for Task 01 of my Frontend Develop
 - Tested 6 automated cases with `node --test` (all 6 passing), covering normal CSV/JSON input (`T01`), empty/missing input (`T02`), and constraint violations (`T03`).
 - Verified responsive grid column transitions and zero horizontal overflow across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`) viewports.
 
-Check out the full repository, assumptions log, and validation screenshots here: `<ADD_YOUR_GITHUB_REPO_LINK>`
+Check out the full repository, assumptions log, and validation screenshots here: https://github.com/samuel838383/SWYNEX-Build-responsive-catalog
 
 #SWYNEX #Internship #FrontendDevelopment #WebDevelopment #ResponsiveDesign
