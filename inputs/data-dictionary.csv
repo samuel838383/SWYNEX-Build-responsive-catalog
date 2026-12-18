@@ -1,0 +1,6 @@
+field,example,meaning_or_unit
+product_id,PRODUCT-001,Synthetic identifier; preserve as text
+name,Sample C,Name; fictional practice value
+category,Office,Category; fictional practice value
+price,94,Price; fictional practice value
+stock,1,Stock; fictional practice value

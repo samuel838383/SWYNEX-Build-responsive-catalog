@@ -1,0 +1,25 @@
+product_id,name,category,price,stock
+PRODUCT-001,Sample C,Office,94,1
+PRODUCT-002,Sample A,Electronics,357,1
+PRODUCT-003,Sample C,Accessories,147,18
+PRODUCT-004,Sample C,Office,445,20
+PRODUCT-005,Sample B,Office,151,0
+PRODUCT-006,Sample A,Office,353,16
+PRODUCT-007,Sample A,Accessories,382,10
+PRODUCT-008,Sample C,Electronics,107,13
+PRODUCT-001,Sample C,Electronics,407,26
+PRODUCT-002,Sample C,Accessories,222,7
+PRODUCT-003,Sample A,Electronics,357,13
+PRODUCT-004,Sample A,Electronics,178,9
+PRODUCT-005,Sample C,Electronics,53,6
+PRODUCT-006,Sample A,Accessories,168,29
+PRODUCT-007,Sample A,Office,52,7
+PRODUCT-008,Sample B,Home,197,27
+PRODUCT-001,Sample B,Home,421,28
+PRODUCT-002,Sample B,Office,323,8
+PRODUCT-003,Sample A,Accessories,458,3
+PRODUCT-004,Sample A,Accessories,187,1
+PRODUCT-005,Sample C,Accessories,102,19
+PRODUCT-006,Sample C,Accessories,222,4
+PRODUCT-007,Sample B,Electronics,404,9
+PRODUCT-008,Sample A,Office,176,16

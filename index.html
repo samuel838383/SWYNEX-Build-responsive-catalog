@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWYNEX Retail Storefront (Simulated) — Responsive Catalog</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="announcement-bar">
+      Simulated Retail Storefront &bull; Synthetic Practice Data Only (No Real Customer or Payment Data)
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-block">
+          <h1>SWYNEX Simulated Storefront</h1>
+          <p class="brand-subtitle">
+            Responsive Product Catalog rendered from supplied practice records
+          </p>
+        </div>
+        <div class="header-actions">
+          <span id="active-source-pill" class="source-pill">Loading dataset...</span>
+          <button
+            type="button"
+            id="dictionary-toggle"
+            class="btn-secondary"
+            aria-expanded="false"
+            aria-controls="dictionary-panel"
+          >
+            Data Dictionary &amp; Constraints
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Data Dictionary Reference (matches inputs/data-dictionary.csv) -->
+      <section id="dictionary-panel" class="panel dictionary-panel" hidden>
+        <h2>Documented Input Schema &amp; Constraints</h2>
+        <p>
+          Preserves exact field names from <code>inputs/data-dictionary.csv</code>. Missing or invalid
+          values are flagged below and never silently replaced.
+        </p>
+        <div class="dict-table-wrap">
+          <table class="dict-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Example</th>
+                <th>Meaning / Unit</th>
+                <th>Validation Constraint</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>product_id</code></td>
+                <td><code>PRODUCT-001</code></td>
+                <td>Synthetic identifier; preserved verbatim as text</td>
+                <td>Required, non-empty string (duplicates kept per row)</td>
+              </tr>
+              <tr>
+                <td><code>name</code></td>
+                <td><code>Sample C</code></td>
+                <td>Name; fictional practice value</td>
+                <td>Required, non-empty string</td>
+              </tr>
+              <tr>
+                <td><code>category</code></td>
+                <td><code>Office</code></td>
+                <td>Category; fictional practice value</td>
+                <td>Required, non-empty string</td>
+              </tr>
+              <tr>
+                <td><code>price</code></td>
+                <td><code>94</code></td>
+                <td>Price; fictional practice value (practice units)</td>
+                <td>Required, finite number &ge; 0</td>
+              </tr>
+              <tr>
+                <td><code>stock</code></td>
+                <td><code>1</code></td>
+                <td>Stock; fictional practice value (units)</td>
+                <td>Required, integer &ge; 0 (0 = Out of stock)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Dataset Switcher & Local File Upload -->
+      <section class="panel dataset-bar" aria-label="Dataset selection">
+        <div class="control-group dataset-select-wrap">
+          <label for="dataset-select">Validation / Practice Input Dataset</label>
+          <select id="dataset-select" class="control-select">
+            <option value="practice-csv">T01: practice-data.csv (Supplied 24 records)</option>
+            <option value="mock-json">T01b: mock-input.json (Supplied 24 records JSON)</option>
+            <option value="empty-csv">T02: synthetic-empty.csv (Missing/empty input)</option>
+            <option value="violation-csv">
+              T03: synthetic-constraint-violation.csv (Constraint violations)
+            </option>
+          </select>
+        </div>
+
+        <div class="dataset-actions">
+          <label class="file-label" for="file-upload">
+            Load Local File (.csv / .json)
+            <input
+              id="file-upload"
+              class="file-input-hidden"
+              type="file"
+              accept=".csv,.json,text/csv,application/json"
+            />
+          </label>
+        </div>
+      </section>
+
+      <!-- Filter & Sort Controls -->
+      <section class="panel" aria-label="Catalog filters">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="search-input">Search (ID, Name, Category)</label>
+            <input
+              id="search-input"
+              class="control-input"
+              type="search"
+              placeholder="e.g. PRODUCT-001, Sample A, Office..."
+            />
+          </div>
+
+          <div class="control-group">
+            <label for="category-filter">Category</label>
+            <select id="category-filter" class="control-select">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="stock-filter">Stock Status</label>
+            <select id="stock-filter" class="control-select">
+              <option value="all">All stock levels</option>
+              <option value="in-stock">In stock (&gt; 0)</option>
+              <option value="low-stock">Low stock (1&ndash;5)</option>
+              <option value="out-of-stock">Out of stock (0)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sort-select">Sort By</label>
+            <select id="sort-select" class="control-select">
+              <option value="input-order">Input order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="stock-asc">Stock: Low to High</option>
+              <option value="stock-desc">Stock: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+
+          <button type="button" id="reset-filters-btn" class="btn-secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- KPI Summary -->
+      <section class="kpi-grid" aria-label="Catalog summary metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">Valid Products</span>
+          <span id="kpi-valid" class="kpi-value">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Stock Units</span>
+          <span id="kpi-stock" class="kpi-value">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Categories</span>
+          <span id="kpi-categories" class="kpi-value">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Validation Issues</span>
+          <span id="kpi-errors" class="kpi-value">0</span>
+        </div>
+      </section>
+
+      <!-- Validation Diagnostics -->
+      <section id="validation-section" aria-label="Input validation status"></section>
+
+      <!-- Product Grid -->
+      <section aria-label="Product catalog">
+        <div class="catalog-meta-bar">
+          <h2>Product Catalog</h2>
+          <span id="result-count-text" class="result-count"></span>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <div id="empty-state" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        SWYNEX Frontend Developer Internship &bull; Task 01: Build Responsive Catalog &bull;
+        Synthetic Practice Dataset Only
+      </div>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

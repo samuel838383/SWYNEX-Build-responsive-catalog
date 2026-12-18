@@ -1,0 +1,6 @@
+product_id,name,category,price,stock
+SYNTH-ERR-001,Sample Valid,Office,120,5
+SYNTH-ERR-002,,Electronics,299,4
+SYNTH-ERR-003,Sample Negative Price,Accessories,-45,10
+SYNTH-ERR-004,Sample Decimal Stock,Home,199,3.5
+SYNTH-ERR-005,Sample Non-Numeric Price,Office,abc,2
